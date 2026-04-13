@@ -54,7 +54,7 @@ export default function App() {
   }, []);
 
   return (
-    <div style={{ display: 'flex', width: '100vw', height: '100vh', overflow: 'hidden', background: 'var(--color-bg-primary)' }}>
+    <div style={{ position: 'fixed', inset: 0, display: 'flex', overflow: 'hidden', background: 'var(--color-bg-primary)' }}>
       {/* macOS titlebar drag region */}
       <div className="titlebar-drag" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 40, pointerEvents: 'none', height: 38 }} />
 
