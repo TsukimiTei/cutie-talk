@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github.min.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ===== Refined Warm Light Mode ===== */
+  --color-bg-primary: #f6f5f7;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #f0eff2;
+  --color-bg-elevated: #fafafa;
+  --color-bg-hover: #eae8ee;
+  --color-bg-active: #e2e0e6;
+  --color-border: rgba(0, 0, 0, 0.07);
+  --color-border-subtle: rgba(0, 0, 0, 0.04);
+  --color-border-strong: rgba(0, 0, 0, 0.12);
+  --color-text-primary: #1c1825;
+  --color-text-secondary: #5c566a;
+  --color-text-muted: #8c879a;
+  --color-text-faint: #b3afc0;
+  --color-accent: #e05c87;
+  --color-accent-hover: #cc4a74;
+  --color-accent-muted: rgba(224, 92, 135, 0.09);
+  --color-accent-subtle: rgba(224, 92, 135, 0.04);
+  --color-error: #e5484d;
+  --color-error-muted: rgba(229, 72, 77, 0.07);
+  --color-success: #2d9d63;
+  --color-success-muted: rgba(45, 157, 99, 0.07);
+  --color-warning: #e5993e;
+
+  --sidebar-width: 280px;
+  --sidebar-bg: #edeaf0;
+
+  --titlebar-height: 38px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.10), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 16px rgba(224, 92, 135, 0.12);
+
+  /* Code block palette (light-friendly) */
+  --code-header-bg: #f0eff2;
+  --code-block-bg: #f7f6f9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+}
+
+/* ============================
+   Titlebar / traffic-light safe zone
+   ============================ */
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+.titlebar-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Fixed spacer for macOS traffic lights — sits above content */
+.traffic-light-spacer {
+  height: var(--titlebar-height);
+  min-height: var(--titlebar-height);
+  flex-shrink: 0;
+}
+
+/* ============================
+   Scrollbar
+   ============================ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.1); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.18); }
+
+/* ============================
+   Selection
+   ============================ */
+::selection {
+  background: var(--color-accent-muted);
+  color: var(--color-text-primary);
+}
+
+/* ============================
+   Input base
+   ============================ */
+input, textarea, select {
+  color: var(--color-text-primary);
+  font-family: inherit;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--color-text-faint);
+}
+
+/* ============================
+   Shared input field style
+   ============================ */
+.input-field {
+  width: 100%;
+  padding: 9px 14px;
+  background: var(--color-bg-tertiary);
+  border-radius: 12px;
+  font-size: 13.5px;
+  outline: none;
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  transition: all 0.2s;
+}
+.input-field:focus {
+  border-color: var(--color-accent);
+  background: var(--color-bg-secondary);
+  box-shadow: 0 0 0 3px var(--color-accent-muted);
+}
+.input-field::placeholder {
+  color: var(--color-text-faint);
+}
+
+/* ============================
+   Message content styles
+   ============================ */
+.message-content {
+  user-select: text;
+  line-height: 1.75;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+.message-content p { margin-bottom: 0.5em; }
+.message-content p:last-child { margin-bottom: 0; }
+.message-content pre {
+  margin: 0.75em 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  background: var(--code-block-bg);
+}
+.message-content code {
+  font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+}
+.message-content code:not(pre code) {
+  background: var(--color-bg-tertiary);
+  padding: 0.15em 0.45em;
+  border-radius: 5px;
+  font-size: 0.88em;
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-accent-hover);
+}
+.message-content pre code {
+  display: block;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+  background: var(--code-block-bg);
+  line-height: 1.6;
+}
+.message-content table {
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  width: 100%;
+  font-size: 13px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.message-content th,
+.message-content td {
+  border: 1px solid var(--color-border);
+  padding: 0.55em 0.85em;
+  text-align: left;
+}
+.message-content th {
+  background: var(--color-bg-tertiary);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.message-content img {
+  max-width: 360px;
+  max-height: 260px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--color-border-subtle);
+}
+.message-content img:hover { opacity: 0.9; border-color: var(--color-border-strong); }
+.message-content a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.message-content a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.message-content blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1em;
+  margin: 0.6em 0;
+  color: var(--color-text-secondary);
+}
+.message-content ul, .message-content ol { padding-left: 1.5em; margin: 0.5em 0; }
+.message-content li { margin-bottom: 0.2em; }
+.message-content hr { border: none; border-top: 1px solid var(--color-border); margin: 1.2em 0; }
+
+/* ============================
+   Animations
+   ============================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes dotPulse {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+.animate-fade-in-scale { animation: fadeInScale 0.25s ease-out; }
+.animate-pulse-slow { animation: pulse 1.8s ease-in-out infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(224,92,135,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.toast-enter { animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ============================
+   Image preview overlay
+   ============================ */
+.image-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(28, 24, 37, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  backdrop-filter: blur(16px);
+  animation: fadeIn 0.2s ease-out;
+}
+.image-preview-overlay img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================
+   Utility
+   ============================ */
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

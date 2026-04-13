@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CutieAgent</title>
+    <script src="/live2dcubismcore.min.js"></script>
+    <script>
+      // Fix Electron WebGL bug: gl.getParameter(MAX_VERTEX_UNIFORM_VECTORS) returns 0
+      // causing PIXI BatchRenderer.checkMaxIfStatementsInShader to crash.
+      // Must run BEFORE any pixi.js code loads.
+      (function() {
+        var orig = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(type) {
+          var ctx = orig.apply(this, arguments);
+          if (ctx && (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl')) {
+            var origGetParam = ctx.getParameter.bind(ctx);
+            ctx.getParameter = function(pname) {
+              var val = origGetParam(pname);
+              // 0x8DFB = MAX_VERTEX_UNIFORM_VECTORS
+              // 0x8DF8 = MAX_FRAGMENT_UNIFORM_VECTORS
+              if ((pname === 0x8DFB || pname === 0x8DF8) && val === 0) return 256;
+              return val;
+            };
+          }
+          return ctx;
+        };
+      })();
+    </script>
+  </head>
+  <body style="margin:0; overflow:hidden; background:#f6f5f7;">
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

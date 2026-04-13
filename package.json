@@ -1,0 +1,70 @@
+{
+  "name": "cutieagent",
+  "version": "1.0.0",
+  "description": "CutieAgent - AI Agent Chat Interface",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "concurrently -n vite,electron \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite --config vite.config.ts",
+    "dev:electron": "wait-on http://localhost:5173 && NODE_ENV=development npx tsc -p tsconfig.main.json && electron .",
+    "build:renderer": "vite build --config vite.config.ts",
+    "build:main": "npx tsc -p tsconfig.main.json",
+    "build": "npm run build:renderer && npm run build:main",
+    "dist": "npm run build && electron-builder",
+    "postinstall": "electron-rebuild -f -w better-sqlite3",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "electron",
+    "agent",
+    "chat",
+    "live2d"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "electron": "^41.2.0",
+    "highlight.js": "^11.11.1",
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1",
+    "uuid": "^13.0.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.3",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron-builder": "^26.8.1",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.8",
+    "wait-on": "^9.0.5"
+  },
+  "build": {
+    "appId": "com.cutieagent.app",
+    "productName": "CutieAgent",
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "out"
+    }
+  }
+}
