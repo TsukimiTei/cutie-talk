@@ -22,7 +22,9 @@ export default function ChatWindow() {
   const [showLargeAvatar, setShowLargeAvatar] = useState(true);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = containerRef.current;
+    if (!container) return;
+    container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
   }, [messages]);
 
   const handleSend = useCallback(async (content: string, attachments?: string[]) => {
