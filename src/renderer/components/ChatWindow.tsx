@@ -58,9 +58,9 @@ export default function ChatWindow() {
   const hasLive2D = !!agent.live2dModelPath;
 
   return (
-    <div style={{ flex: 1, height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
       {/* Chat content — overflow:hidden constrains flex layout */}
-      <div style={{ flex: 1, height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         {/* Header */}
         <header className="titlebar-no-drag" style={{
           paddingTop: 48, paddingLeft: 20, paddingRight: 16, paddingBottom: 10,
